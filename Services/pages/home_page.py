@@ -29,5 +29,17 @@ class PopUpWindows:
         self.my_driver = my_driver
 
     def choose_cocktail(self):
-        td.WDW(self.my_driver, 5).until(td.EC.visibility_of_element_located((*hl.PopUpWindows.cocktail_button,))).click()
-        td.WDW(self.my_driver, 5).until(td.EC.visibility_of_element_located((*hl.PopUpWindows.button_save,))).click()
+        try:
+            td.WDW(self.my_driver, 3).until(
+                td.EC.visibility_of_element_located(
+                    (*hl.PopUpWindows.cocktail_button,)
+                )
+            ).click()
+            td.WDW(self.my_driver, 3).until(
+                td.EC.visibility_of_element_located(
+                    (*hl.PopUpWindows.button_save,)
+                )
+            ).click()
+        except td.TimeoutException:
+            # The age-selection popup is not shown on every session.
+            pass

@@ -19,6 +19,11 @@ class LoginPage:
 
     def input_valid_code(self):
         my_code = alex_SMS_code()
+        if my_code is None:
+            raise RuntimeError(
+                "SMS login code is unavailable; verify the TRADO MongoDB "
+                "configuration and test user"
+            )
         td.WDW(self.my_driver, 5).until(td.EC.visibility_of_element_located((*llc.LoginLocators.code_input,))).send_keys(my_code)
         td.sleep(2)
 
