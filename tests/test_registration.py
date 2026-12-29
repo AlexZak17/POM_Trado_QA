@@ -29,9 +29,11 @@ class TestRegistration(td.ChromeDriver, hp.HomePage, rp.RegistrationPage):
         hp.HomePage.hello_guest_button_click(self)
         rp.RegistrationPage.regi_btn_click(self)
         rp.RegistrationPage.twitter_btn_click(self)
-        self.my_driver.get('about:blank')
         td.sleep(3)
-        assert "accounts.google.com" in self.my_driver.find_element(td.By.XPATH, '/html/body').get_attribute('baseURI')
+        assert (
+            "twitter.com" in self.my_driver.current_url
+            or "x.com" in self.my_driver.current_url
+        )
 
     def test_10_connection_by_google(self):
         hp.HomePage.hello_guest_button_click(self)

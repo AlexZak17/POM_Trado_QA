@@ -23,7 +23,11 @@ class TestCheckout(td.ChromeDriver, hp.HomePage, lp.LoginPage, cp.Checkout):
         cp.Checkout.submit_btn_click(self)
         self.my_driver.switch_to.parent_frame()
         td.sleep(5)
-        assert td.WDW(self.my_driver, 5).until_not(td.EC.element_to_be_clickable((*hl.HeaderLocators.search_bar,)))
+        assert td.WDW(self.my_driver, 5).until(
+            td.EC.visibility_of_element_located(
+                (*hl.HeaderLocators.search_bar,)
+            )
+        )
 
 
 

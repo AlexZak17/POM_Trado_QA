@@ -88,7 +88,11 @@ class TestLogin(td.ChromeDriver, hp.HomePage, lp.LoginPage):
         hp.HomePage.hello_guest_button_click(self)
         lp.LoginPage.send_valid_phone_number(self)
         lp.LoginPage.login_btn_click(self)
-        self.assertIsNone(self.my_driver.find_element(*llc.LoginLocators.code_input,).is_displayed())
+        assert td.WDW(self.my_driver, 5).until_not(
+            td.EC.visibility_of_element_located(
+                (*llc.LoginLocators.code_input,)
+            )
+        )
 
     @allure.description('test that checks visability of hebrew valid title')
     @allure.severity('Low, UI')
